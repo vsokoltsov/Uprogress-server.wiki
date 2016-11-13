@@ -74,3 +74,135 @@ Return detailed direction information
   }
 }
 ```
+
+## POST /api/v1/users/:user_id/directions
+Creates new direction
+
+### Request parameters
+* `title` - type: `string` - name of direction 
+* `description` - type: `text` - direction's description
+
+### Response parameters
+* `id` - type: `integer` - id of direction
+* `title` - type: `string` - name of direction 
+* `description` - type: `text` - direction's description
+* `percents_result` - type: `float` - relation between finished and unfinished steps for direction
+* `steps` - type: `array` - list of directions steps
+* `user` - type: `json` - user information object
+* `user.attachment` - type: `json` - user avatar information
+
+### Errors
+* title - `can't be blank`
+* description - `can't be blank`
+
+### Request example
+```json
+{
+  "direction": {
+    "title": "New direction",
+    "description": "New direction description"
+  }
+}
+```
+
+### Success response example
+```json
+{
+  "direction": {
+    "id": 1601,
+    "title": "New direction",
+    "description": "New direction description",
+    "percents_result": null,
+    "steps": [],
+    "user": {
+      "id": 1063,
+      "nick": "ololosh",
+      "first_name": null,
+      "last_name": null,
+      "description": null,
+      "location": null
+    }
+  }
+}
+```
+
+
+### Failed response example
+```json
+{
+  "errors": {
+    "title": [
+      "can't be blank"
+    ],
+    "description": [
+      "can't be blank"
+    ]
+  }
+}
+```
+
+## PUT /api/v1/users/:user_id/directions/:direction_id
+Update directions information
+
+### Request parameters
+* `title` - type: `string` - name of direction 
+* `description` - type: `text` - direction's description
+
+### Response parameters
+* `id` - type: `integer` - id of direction
+* `title` - type: `string` - name of direction 
+* `description` - type: `text` - direction's description
+* `percents_result` - type: `float` - relation between finished and unfinished steps for direction
+* `steps` - type: `array` - list of directions steps
+* `user` - type: `json` - user information object
+* `user.attachment` - type: `json` - user avatar information
+
+### Errors
+* title - `can't be blank`
+* description - `can't be blank`
+
+### Request example
+```json
+{
+  "direction": {
+    "title": "New direction",
+    "description": "New direction description"
+  }
+}
+```
+
+### Success response example
+```json
+{
+  "direction": {
+    "id": 1601,
+    "title": "New direction",
+    "description": "New direction description",
+    "percents_result": null,
+    "steps": [],
+    "user": {
+      "id": 1063,
+      "nick": "ololosh",
+      "first_name": null,
+      "last_name": null,
+      "description": null,
+      "location": null
+    }
+  }
+}
+```
+
+
+### Failed response example
+```json
+{
+  "errors": {
+    "title": [
+      "can't be blank"
+    ],
+    "description": [
+      "can't be blank"
+    ]
+  }
+}
+```
