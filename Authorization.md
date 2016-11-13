@@ -61,3 +61,41 @@ Sign in user and create new authorizaiton object (or update previous)
   }
 }
 ```
+
+## GET /api/v1/sessions/current
+
+Receive current user information
+
+### Request parameters
+
+None
+
+### Errors - status `401`
+Available messages:
+
+* User not found
+* Authorization token invalid
+* Authorization token expired
+
+### Success response example
+```json
+{
+  "current_user": {
+    "id": <user id>,
+    "email": <user email>,
+    "nick": <user nick>,
+    "first_name": null,
+    "last_name": null,
+    "description": null,
+    "location": null,
+    "attachment": null
+  }
+}
+```
+
+### Failed response example
+```json
+{
+  "user": null
+}
+```
