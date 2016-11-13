@@ -1,5 +1,3 @@
-# Registration
-
 ## POST /api/v1/registrations
 
 Create new user
