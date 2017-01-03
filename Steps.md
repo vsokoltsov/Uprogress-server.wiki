@@ -79,7 +79,6 @@ Create new step for direction
 Update directions information
 
 ### Request parameters
-* `user_id` - type: `integer` - id or nickname of user
 * `direction_id` - type: `integer` - id or slug of direction
 * `id` - type: `integer` - id of step
 * `title` - type: `string` - name of step
