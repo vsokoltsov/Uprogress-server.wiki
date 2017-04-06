@@ -10,3 +10,4 @@ All request for change data (and some for getting them) are required special `up
 * [Directions](https://github.com/vforvad/Uprogress-server/wiki/Directions)
 * [Steps](https://github.com/vforvad/Uprogress-server/wiki/Steps)
 * [Users](https://github.com/vforvad/Uprogress-server/wiki/Users)
+* [Devices](https://github.com/vforvad/Uprogress-server/wiki/Devices)
