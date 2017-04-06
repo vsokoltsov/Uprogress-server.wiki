@@ -6,7 +6,7 @@ Sign in user and create new authorizaiton object (or update previous)
 
 * `email` - type: `string` - user's email - `requered`
 * `password` - type: `string` - user's password - `requered`
-* authorization - type: `json` - object with information about user's client - `required`
+* `authorization` - type: `json` - object with information about user's client - `required`
 
 `authorization` object should include fields:
 
@@ -16,7 +16,7 @@ Sign in user and create new authorizaiton object (or update previous)
 * `app_version` - version of the client (browser version, mobile app name, etc.)
 * `provider` - default: `UProgress` - name of the application through which authorization has been completed
 
-### Errors
+### Errors - status `403`
 * email - `can't be blank`, `is invalid`
 * password - `can't be blank`, `is too short (minimum is 6 characters)`
 * authorization - `can't be blank`
@@ -97,5 +97,105 @@ Available messages:
 ```json
 {
   "user": null
+}
+```
+
+## POST /api/v1/sessions/restore_password
+
+Send restore password message and receives token for password reset
+
+### Request parameters
+
+* `email` - type: `string` - user's email - `REQUIRED`
+
+### Response parameters
+
+* `token` - type: `string` - token for reset password
+
+### Errors
+* email - `can't be blank`, `There is no such user`
+
+### Request example
+
+```json
+POST /api/v1/sessions/restore_password HTTP/1.1
+Host: dockerhost:3000
+Content-Type: application/json
+uprogresstoken: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6MX0.DeefNqb69orzcJu8RIq9ClD4ZPTOF1R6yC1ABiBB6BY
+Cache-Control: no-cache
+
+{
+	"user": {
+		"email": "vforvad@gmail.com"
+	}
+}
+```
+
+### Success response example
+
+```json
+{
+  "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6MjF9.swhph2cSQ74nkLQ75n3WSC5qgmggR9-_uHyyALbaDlQ",
+  "message": "Mail was succesfully sended"
+}
+```
+
+### Failed respone example
+
+```json
+{
+  "errors": {
+    "email": [
+      "can't be blank"
+    ]
+  }
+}
+```
+
+## PUT /api/v1/sessions/reset_password
+
+Reset user's password
+
+### Request parameters
+
+* `password` - type: `string` - password value
+* `password_confirmation` - type: `string` - password confirmation value
+* `token` - type: `string` - reset password token value
+
+### Response parameters
+* `message` - type: `string` - success reset password message
+
+
+### Request example
+```json
+PUT /api/v1/sessions/reset_password HTTP/1.1
+Host: dockerhost:3000
+Content-Type: application/json
+Cache-Control: no-cache
+
+{
+	"user": {
+		"password": "Altair_69",
+		"password_confirmation": "Altair_69",
+		"token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6MjF9.swhph2cSQ74nkLQ75n3WSC5qgmggR9-_uHyyALbaDlQ"
+	}
+}
+```
+
+### Success response example
+```json
+{
+  "message": "Password was succesfully updated"
+}
+```
+
+### Failed response example
+```json
+{
+  "errors": {
+    "user": [
+      "User is empty"
+    ]
+  }
 }
 ```
