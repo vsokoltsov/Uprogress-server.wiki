@@ -5,8 +5,8 @@ All request for change data (and some for getting them) are required special `up
 
 ## Table of contents
 
-* [Authorization] (https://github.com/vforvad/Uprogress-server/wiki/Authorization)
-* [Registration] (https://github.com/vforvad/Uprogress-server/wiki/Registration)
-* [Directions] (https://github.com/vforvad/Uprogress-server/wiki/Directions)
-* [Steps] (https://github.com/vforvad/Uprogress-server/wiki/Steps)
-* [Users] (https://github.com/vforvad/Uprogress-server/wiki/Users)
+* [Authorization](https://github.com/vforvad/Uprogress-server/wiki/Authorization)
+* [Registration](https://github.com/vforvad/Uprogress-server/wiki/Registration)
+* [Directions](https://github.com/vforvad/Uprogress-server/wiki/Directions)
+* [Steps](https://github.com/vforvad/Uprogress-server/wiki/Steps)
+* [Users](https://github.com/vforvad/Uprogress-server/wiki/Users)
