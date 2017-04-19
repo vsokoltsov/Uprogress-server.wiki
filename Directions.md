@@ -49,6 +49,7 @@ Return detailed direction information
 * `description` - type: `text` - direction's description
 * `percents_result` - type: `float` - relation between finished and unfinished steps for direction
 * `steps` - type: `array` - list of directions steps
+* `appointments` - type: `array` - list of directions appointments
 * `user` - type: `json` - user information object
 * `user.attachment` - type: `json` - user avatar information
 
@@ -61,6 +62,7 @@ Return detailed direction information
     "description": "Description for this direction",
     "percents_result": null,
     "steps": [],
+    "appointments": [],
     "user": {
       "id": 22,
       "nick": "vforvad",
